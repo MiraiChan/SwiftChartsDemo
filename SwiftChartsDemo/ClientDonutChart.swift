@@ -27,7 +27,7 @@ struct ClientDonutChart: View {
       .cornerRadius(4)
       .foregroundStyle(by: .value("Client", entry.client))
     }
-    .chartForegroundStyleScale(domain: totals.map(\.client))
+    .chartForegroundStyleScale(domain: Payment.clients)
     .frame(height: 220)
   }
 }

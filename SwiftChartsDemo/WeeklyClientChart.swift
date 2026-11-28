@@ -14,14 +14,24 @@ struct WeeklyClientChart: View {
   var body: some View {
     Chart(payments) { payment in
       BarMark(
-        x: .value("Client", payment.client),
+        x: .value("Week", payment.date, unit: .weekOfYear),
         y: .value("Amount", payment.amount)
       )
+      .foregroundStyle(by: .value("Client", payment.client))
     }
+    .chartXAxis {
+      AxisMarks(values: .stride(by: .month)) { _ in
+        AxisGridLine()
+        AxisValueLabel(format: .dateTime.month(.abbreviated))
+      }
+    }
+    .chartYAxis {
+      AxisMarks(format: .currency(code: "USD").precision(.fractionLength(0)))
+    }
+    .chartForegroundStyleScale(domain: Payment.clients)
     .frame(height: 220)
   }
 }
-
 
 #Preview {
   WeeklyClientChart(payments: Payment.samples)

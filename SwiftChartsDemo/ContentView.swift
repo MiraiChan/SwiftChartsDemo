@@ -29,8 +29,8 @@ struct ContentView: View {
         }
         .padding()
       }
+      .navigationTitle("ChartLab")
     }
-    .navigationTitle("ChartLab")
   }
 }
 
