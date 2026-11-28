@@ -18,10 +18,13 @@ struct ContentView: View {
             ClientChartBar(payments: payments)
           }
           GroupBox("Daily earnings") {
-            EarningsTrendsChart(payments: payments)
+            EarningsTrendChart(payments: payments)
           }
           GroupBox("Weekly, by client") {
             WeeklyClientChart(payments: payments)
+          }
+          GroupBox("Share of earnings") {
+            ClientDonutChart(payments: payments)
           }
         }
         .padding()

@@ -22,6 +22,8 @@ extension Payment {
     "Atlas": 45.0,
   ]
   
+  static let clients = hourlyRates.keys.sorted()
+  
   static let samples: [Payment] = (0..<90).map { day in
     let (client, rate) = hourlyRates.randomElement()!
     return Payment(
