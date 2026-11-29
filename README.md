@@ -1,6 +1,6 @@
 # ChartLab
 
-ChartLab is an iOS demo that uses SwiftUI and Apple's Swift Charts framework to visualize sample client payments. The app generates 90 days of sample data, so the values vary between launches.
+ChartLab is an iOS demo that uses SwiftUI and Apple's Swift Charts framework to visualize sample client payments. Each launch generates one sample payment per day for the last 90 days, with a randomly chosen client and amount.
 
 ## Screenshots
 
